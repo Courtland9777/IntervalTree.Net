@@ -12,18 +12,19 @@ Thank you for your interest in contributing to **IntervalTree.Net**.  This libra
    ```
 3. Restore dependencies and build the project:
    ```bash
-   dotnet build --configuration Release
+   dotnet restore tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj
+   dotnet build tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release --no-restore
    ```
-4. Run tests (if present) to verify your environment:
+4. Run tests to verify your environment:
    ```bash
-   dotnet test
+   dotnet test tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release --no-build
    ```
 
 ## Build and Test Instructions
 
-- **Building**: Use `dotnet build` to compile the library.  The project includes no external dependencies.
-- **Testing**: All new features must include unit tests.  Tests should be added to the `tests/` folder (create it if it does not exist).  Use xUnit or NUnit as the test framework.  Run `dotnet test` to execute the test suite.
-- **Continuous Integration**: The repository is configured with GitHub Actions to build and test pull requests.  Ensure that CI is green before requesting a review.
+- **Building**: Use `dotnet build tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release` to compile the library and test project.  The library project includes no external dependencies.
+- **Testing**: All new features must include unit tests.  Tests should be added to the existing xUnit project under `tests/IntervalTree.Net.Tests/`.  Run `dotnet test tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release` to execute the test suite.
+- **Continuous Integration**: No GitHub Actions workflow is currently configured.  Run restore, build and test locally before requesting a review.
 
 ## Coding Style
 
@@ -44,7 +45,7 @@ Thank you for your interest in contributing to **IntervalTree.Net**.  This libra
 3. **Write tests**: Add or update unit tests to cover your change.  Without tests, your pull request will not be accepted.
 4. **Document**: Update `docs/API.md`, `docs/Examples.md`, or other relevant documentation.  The API documentation must remain consistent with the implementation.
 5. **Keep scope small**: This library is intentionally focused on one‑dimensional interval queries.  Do not add features for persistence, multithreading, multi‑dimensional indexing, or UI integration.
-6. **Submit a pull request**: Push your branch to your fork and open a pull request against `main`.  Follow the pull request template.  The maintainers will review your code and provide feedback.
+6. **Submit a pull request**: Push your branch to your fork and open a pull request against `master`.  The maintainers will review your code and provide feedback.
 7. **Address feedback**: Respond to review comments promptly.  If requested changes are minor, push additional commits.  If the discussion leads to significant changes, consider closing the pull request and resubmitting once consensus is reached.
 
 ## Philosophy on Scope
@@ -53,7 +54,7 @@ IntervalTree.Net is a backend library.  Its purpose is to provide a precise, pre
 
 - **No scope creep**: Resist the temptation to add unrelated features such as serialization, database persistence, UI helpers, or thread synchronization.  Such features belong in higher‑level libraries built on top of this package.
 - **Predictable semantics**: The public API should remain small and stable.  When in doubt, favour explicit, simple methods over magic behaviour.
-- **Performance matters**: Changes should not degrade the `O(log n + k)` performance of queries【400942478708238†L146-L161】 and should minimize allocations.  Avoid reflection and dynamic code generation.
+- **Performance matters**: Changes should not degrade the `O(log n + k)` performance of queries and should minimize allocations.  Avoid reflection and dynamic code generation.
 
 ## Reporting Issues
 
