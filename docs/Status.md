@@ -39,9 +39,9 @@ Track updates to documentation such as README, API reference, examples, or any t
 - **Docs updated:**
 - **Summary:**
 
-## Release Readiness
+## Publication Readiness
 
-Assess whether the project is ready for a new release.  Verify that the CHANGELOG is updated, tests are passing, and the version number is bumped.  Document any blockers to release.
+Assess whether the project is ready for public visibility or NuGet publication.  In the current repository state, NuGet publication is not approved or completed.  Verify the CHANGELOG, tests, package metadata and approval state before any future publication work.  Document any blockers.
 
 - **Date:**
 - **Responsible agent:**

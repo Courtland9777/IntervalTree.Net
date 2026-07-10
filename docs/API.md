@@ -114,7 +114,7 @@ Removes all `(interval, value)` pairs from the tree.  After calling `Clear`, `Co
 public IEnumerable<TValue> QueryPoint(TPoint point);
 ```
 
-Returns an enumeration of all values whose interval contains the specified point.  An interval `[Start, End)` contains `point` if and only if `Start` ≤ `point` < `End`.  Empty intervals never contain any point.  The enumeration may yield duplicate values if duplicate pairs were inserted.  Querying is `O(log n + k)` where `n` is the number of intervals and `k` is the number of results【400942478708238†L146-L161】.  The returned `IEnumerable<TValue>` can be enumerated multiple times; each enumeration performs a fresh search.
+Returns an enumeration of all values whose interval contains the specified point.  An interval `[Start, End)` contains `point` if and only if `Start` ≤ `point` < `End`.  Empty intervals never contain any point.  The enumeration may yield duplicate values if duplicate pairs were inserted.  Querying is `O(log n + k)` where `n` is the number of intervals and `k` is the number of results.  The returned `IEnumerable<TValue>` can be enumerated multiple times; each enumeration performs a fresh search.
 
 Example:
 
@@ -137,7 +137,7 @@ foreach (var v in tree.QueryPoint(7))
 public IEnumerable<TValue> QueryOverlap(Interval<TPoint> interval);
 ```
 
-Returns an enumeration of all values whose intervals **overlap** with the specified `interval`.  Two intervals `a` and `b` overlap if `a.Start` < `b.End` and `b.Start` < `a.End`.  Empty intervals overlap only with intervals that contain the same single point at their start (but since empty intervals represent no coverage, overlap queries against an empty interval will only match other empty intervals with identical `Start` and `End`).  The enumeration may include duplicates.  This query runs in `O(log n + k)` time【400942478708238†L146-L161】, using the augmented `MaxEnd` values to skip subtrees that cannot overlap【400942478708238†L418-L437】.  If the supplied `interval` is invalid, an `ArgumentException` is thrown.
+Returns an enumeration of all values whose intervals **overlap** with the specified `interval`.  Two intervals `a` and `b` overlap if `a.Start` < `b.End` and `b.Start` < `a.End`.  Empty intervals overlap only with intervals that contain the same single point at their start (but since empty intervals represent no coverage, overlap queries against an empty interval will only match other empty intervals with identical `Start` and `End`).  The enumeration may include duplicates.  This query runs in `O(log n + k)` time, using the augmented `MaxEnd` values to skip subtrees that cannot overlap.  If the supplied `interval` is invalid, an `ArgumentException` is thrown.
 
 Example:
 
@@ -171,4 +171,4 @@ The following exceptions are thrown by the API:
 
 ---
 
-This API reference describes version 0.1.0 of IntervalTree.Net.  Future versions may introduce additional overloads or performance improvements while maintaining the core semantics.
+This API reference describes the current local development version of IntervalTree.Net.  Future versions may introduce additional overloads or performance improvements while maintaining the core semantics.
