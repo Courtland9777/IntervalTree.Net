@@ -10,12 +10,13 @@ Naïve range queries require scanning every interval, which is \(O(n)\) time per
 
 ## Installation
 
-IntervalTree.Net is not currently published to NuGet.  For local development, restore and build the test project directly:
+IntervalTree.Net is not currently published to NuGet.  For local development, restore and build the solution:
 
 ```shell
-dotnet restore tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj
-dotnet build tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release --no-restore
-dotnet test tests/IntervalTree.Net.Tests/IntervalTree.Net.Tests.csproj --configuration Release --no-build
+dotnet restore IntervalTree.Net.sln
+dotnet build IntervalTree.Net.sln --configuration Release --no-restore
+dotnet test IntervalTree.Net.sln --configuration Release --no-build
+dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build
 ```
 
 The library targets **net8.0** and uses modern C# features.  The library project has no additional package dependencies.  NuGet publishing is not approved or completed in the current repository state.

@@ -4,5 +4,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <PackageId>IntervalTree.Net</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Courtland Hacker</Authors>
+    <Description>A small .NET interval tree library for half-open interval storage and overlap queries.</Description>
+    <PackageTags>interval-tree;intervals;range-query;data-structures;dotnet</PackageTags>
+    <RepositoryUrl>https://github.com/Courtland9777/IntervalTree.Net</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>
