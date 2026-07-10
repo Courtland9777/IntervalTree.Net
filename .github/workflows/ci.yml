@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    name: Restore, build, test, pack
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore IntervalTree.Net.sln
+
+      - name: Build
+        run: dotnet build IntervalTree.Net.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test IntervalTree.Net.sln --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build --output artifacts/packages
