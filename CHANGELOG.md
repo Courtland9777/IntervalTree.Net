@@ -4,6 +4,8 @@ All notable changes to **IntervalTree.Net** will be documented in this file.  Th
 
 ## [Unreleased]
 
+This work remains unreleased and limited to local development and package dry-run review. The package has not been published.
+
 ### Added
 
 - Initial implementation of IntervalTree.Net.
