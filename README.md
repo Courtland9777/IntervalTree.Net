@@ -19,9 +19,10 @@ dotnet restore IntervalTree.Net.sln
 dotnet build IntervalTree.Net.sln --configuration Release --no-restore
 dotnet test IntervalTree.Net.sln --configuration Release --no-build
 dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build
+bash scripts/smoke-test-local-package.sh
 ```
 
-The library targets **net8.0** and uses modern C# features.  The library project has no additional package dependencies.  NuGet publishing is not approved or completed in the current repository state.
+The library targets **net8.0** and uses modern C# features.  The library package includes README and XML documentation metadata, SourceLink metadata for GitHub, and local `.snupkg` symbol package generation.  NuGet publishing is not approved or completed in the current repository state.
 
 To inspect or consume the package locally, pack it to a local folder and add that folder as a package source in a separate test project:
 

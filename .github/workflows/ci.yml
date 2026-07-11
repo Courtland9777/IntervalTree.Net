@@ -34,3 +34,6 @@ jobs:
 
       - name: Pack
         run: dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build --output artifacts/packages
+
+      - name: Local package consumer smoke test
+        run: bash scripts/smoke-test-local-package.sh
