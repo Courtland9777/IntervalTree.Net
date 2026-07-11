@@ -1,0 +1,133 @@
+name: NuGet Trusted Publishing
+
+on:
+  workflow_dispatch:
+    inputs:
+      nuget_user:
+        description: "nuget.org username/profile name, not email"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  trusted-publish:
+    name: Validate and publish package
+    runs-on: ubuntu-latest
+    environment: nuget-release
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Confirm publication branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.ref_type }}" != "branch" ]; then
+            echo "ERROR: publication workflow must run from a branch ref." >&2
+            exit 1
+          fi
+
+          if [ "${{ github.ref_name }}" != "${{ github.event.repository.default_branch }}" ]; then
+            echo "ERROR: publication workflow must run from default branch ${{ github.event.repository.default_branch }}." >&2
+            exit 1
+          fi
+
+      - name: Confirm package identity
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          project_file="src/IntervalTree.Net/IntervalTree.Net.csproj"
+          package_id="$(sed -n 's:.*<PackageId>\(.*\)</PackageId>.*:\1:p' "$project_file" | head -n 1)"
+          package_version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$project_file" | head -n 1)"
+
+          if [ "$package_id" != "IntervalTree.Net" ]; then
+            echo "ERROR: PackageId must be IntervalTree.Net, got $package_id." >&2
+            exit 1
+          fi
+
+          if [ "$package_version" != "0.1.0-alpha.1" ]; then
+            echo "ERROR: Version must be 0.1.0-alpha.1, got $package_version." >&2
+            exit 1
+          fi
+
+      - name: Recheck exact NuGet package ID availability
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          endpoint="https://api.nuget.org/v3-flatcontainer/intervaltree.net/index.json"
+          if ! status_code="$(curl -sS -o /tmp/intervaltree-net-index.json -w "%{http_code}" "$endpoint")"; then
+            echo "ERROR: NuGet package ID availability check failed." >&2
+            exit 1
+          fi
+
+          case "$status_code" in
+            404)
+              echo "Exact NuGet package ID endpoint returned 404; proceeding."
+              ;;
+            200)
+              echo "ERROR: Exact NuGet package ID endpoint returned 200; package ID already exists." >&2
+              exit 1
+              ;;
+            *)
+              echo "ERROR: Exact NuGet package ID check returned HTTP $status_code." >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Restore
+        run: dotnet restore IntervalTree.Net.sln
+
+      - name: Build
+        run: dotnet build IntervalTree.Net.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test IntervalTree.Net.sln --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build --output artifacts/package-publish
+
+      - name: Local package consumer smoke test
+        run: bash scripts/smoke-test-local-package.sh
+
+      - name: Inspect package artifacts
+        run: bash scripts/inspect-package-artifacts.sh artifacts/package-publish
+
+      - name: NuGet Trusted Publishing login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ inputs.nuget_user }}
+
+      - name: Publish package and symbols
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+
+          nupkg="artifacts/package-publish/IntervalTree.Net.0.1.0-alpha.1.nupkg"
+          snupkg="artifacts/package-publish/IntervalTree.Net.0.1.0-alpha.1.snupkg"
+
+          if [ ! -f "$nupkg" ] || [ ! -f "$snupkg" ]; then
+            echo "ERROR: expected package and symbol package are required before publish." >&2
+            exit 1
+          fi
+
+          dotnet nuget push "$nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source "https://api.nuget.org/v3/index.json" \
+            --symbol-api-key "$NUGET_API_KEY" \
+            --symbol-source "https://api.nuget.org/v3/index.json" \
+            --force-english-output

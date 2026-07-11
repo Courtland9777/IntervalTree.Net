@@ -1,6 +1,6 @@
 # NuGet Readiness
 
-This repository is prepared for local prerelease-candidate package inspection only. The package has not been published to NuGet, and NuGet publication is not approved.
+This repository is prepared for a narrow NuGet Trusted Publishing prerelease path for `IntervalTree.Net` `0.1.0-alpha.1`. The package has not been published to NuGet.
 
 ## Current Candidate
 
@@ -21,7 +21,7 @@ SourceLink support is enabled with GitHub repository metadata so locally packed 
 
 ## Final Release-Candidate Review
 
-Final local release-candidate validation and artifact inspection for `0.1.0-alpha.1` are recorded in [ReleaseCandidateReview.md](ReleaseCandidateReview.md). A guarded manual publication runbook is recorded in [PublicationRunbook.md](PublicationRunbook.md). These documents do not approve publication.
+Final local release-candidate validation and artifact inspection for `0.1.0-alpha.1` are recorded in [ReleaseCandidateReview.md](ReleaseCandidateReview.md). The Trusted Publishing runbook is recorded in [PublicationRunbook.md](PublicationRunbook.md).
 
 ## Local Consumer Smoke Test
 
@@ -43,9 +43,19 @@ curl -fsS https://api.nuget.org/v3-flatcontainer/intervaltree.net/index.json
 
 The endpoint returned HTTP 404. For this flat-container endpoint, that indicates no exact package ID was found there at the time of the check. This is not a reservation and is not the final pre-publish check.
 
-## Remaining Gates
+## Trusted Publishing Publication Gate
 
-- Source-of-truth review of the PR 3 release-candidate evidence and proposed recommendation.
-- Later separate source-of-truth approval before any publication action.
-- Immediately before any separately approved publish action, recheck exact package ID availability.
-- Do not create NuGet API keys, GitHub secrets, tags, GitHub releases, publish workflows, or package uploads in this readiness PR.
+Publication is approved only through `.github/workflows/nuget-publish.yml`, run manually with `workflow_dispatch`, after NuGet.org Trusted Publishing policy configuration. The prior manual API-key path has been replaced. Do not create or use a NuGet API key, and do not create a GitHub secret containing a NuGet API key, unless Trusted Publishing is unavailable or blocked and source-of-truth is updated again.
+
+The NuGet.org Trusted Publishing policy must use:
+
+- Repository owner: `Courtland9777`
+- Repository: `IntervalTree.Net`
+- Workflow file: `nuget-publish.yml`
+- Environment: `nuget-release`
+
+NuGet's Trusted Publishing documentation says the workflow file value should be the file name only, not the `.github/workflows/` path.
+
+The workflow must be run manually, must recheck exact package ID availability immediately before publishing, and must fail closed if any build, test, smoke-test, package-inspection, NuGet availability, Trusted Publishing login, package push, or symbol push step fails. No GitHub release or git tag is part of this path.
+
+After any publication attempt, source-of-truth follow-up is required before making any public or career-material claim.
