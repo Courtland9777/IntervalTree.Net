@@ -5,13 +5,17 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <PackageId>IntervalTree.Net</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.0-alpha.1</Version>
     <Authors>Courtland Hacker</Authors>
-    <Description>A small .NET interval tree library for half-open interval storage and overlap queries.</Description>
+    <Description>A small .NET 8 interval tree library for half-open interval storage, point queries, and overlap queries.</Description>
     <PackageTags>interval-tree;intervals;range-query;data-structures;dotnet</PackageTags>
+    <PackageProjectUrl>https://github.com/Courtland9777/IntervalTree.Net</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Courtland9777/IntervalTree.Net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Courtland Hacker</Copyright>
+    <PackageReleaseNotes>0.1.0-alpha.1 prerelease candidate metadata only. Not published to NuGet; no stable release is implied.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 

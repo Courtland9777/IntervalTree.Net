@@ -10,7 +10,9 @@ Naïve range queries require scanning every interval, which is \(O(n)\) time per
 
 ## Installation
 
-IntervalTree.Net is not currently published to NuGet.  For local development, restore and build the solution:
+IntervalTree.Net is public on GitHub but is not currently published to NuGet.  The current package version is a local prerelease candidate, `0.1.0-alpha.1`; no NuGet publication has occurred and no stable release is implied.
+
+For local development, restore and build the solution:
 
 ```shell
 dotnet restore IntervalTree.Net.sln
@@ -20,6 +22,15 @@ dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release
 ```
 
 The library targets **net8.0** and uses modern C# features.  The library project has no additional package dependencies.  NuGet publishing is not approved or completed in the current repository state.
+
+To inspect or consume the package locally, pack it to a local folder and add that folder as a package source in a separate test project:
+
+```shell
+dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build --output artifacts/package-local
+dotnet add <consumer-project>.csproj package IntervalTree.Net --version 0.1.0-alpha.1 --source <repo-root>/artifacts/package-local
+```
+
+After any future approved publication, consumers would be able to install from NuGet.org with `dotnet add package IntervalTree.Net --version 0.1.0-alpha.1` or a later published version.  That command is not a current live NuGet.org install path.
 
 ## Quick Start
 
@@ -80,10 +91,11 @@ This library is **not thread‑safe**.  Concurrent modifications or queries from
 - **docs/API.md** – Full reference documentation for all public types and methods.
 - **docs/Examples.md** – End‑to‑end examples illustrating typical use cases.
 - **docs/Status.md** – Status tracking for planning, implementation and readiness.
+- **docs/NuGetReadiness.md** – Current NuGet-readiness status and remaining release gates.
 - **CONTRIBUTING.md** – Contribution guidelines and local development instructions.
 
 ## Current Repository Status
 
-This repository is in local development.  It is not currently published on NuGet, and NuGet publication is not approved or completed.
+This repository is public on GitHub and remains in local package-candidate development.  It is not currently published on NuGet, and NuGet publication is not approved or completed.
 
 The repository default branch is `master`.  Use pull requests for reviewable changes and keep documentation, examples and tests aligned with the implementation.
