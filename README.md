@@ -93,6 +93,8 @@ This library is **not thread‑safe**.  Concurrent modifications or queries from
 - **docs/Examples.md** – End‑to‑end examples illustrating typical use cases.
 - **docs/Status.md** – Status tracking for planning, implementation and readiness.
 - **docs/NuGetReadiness.md** – Current NuGet-readiness status and remaining release gates.
+- **docs/ReleaseCandidateReview.md** – Final local release-candidate validation and package inspection evidence.
+- **docs/PublicationRunbook.md** – Guarded manual publication runbook for a later separately approved publish action.
 - **CONTRIBUTING.md** – Contribution guidelines and local development instructions.
 
 ## Current Repository Status
