@@ -1,54 +1,21 @@
-# Project Status Template
+# Project Status
 
-This document serves as a running log for the status of the **IntervalTree.Net** project.  Update the sections below as the project evolves.  Each stage should be documented with dates, responsible agents, and a summary of what was accomplished.
+This page summarizes the current repository status for **IntervalTree.Net**.
 
-## Planning
+## Current State
 
-Summarise the planning phase of each milestone.  Include the rationale behind design decisions, scope definitions, and any open questions that need to be resolved.
+- The library targets `net8.0`.
+- The repository includes a solution with the library project and xUnit test project.
+- GitHub Actions CI is configured to restore, build, test, and pack without publishing.
+- The test suite includes edge cases and deterministic randomized coverage checked against a brute-force oracle.
+- Package metadata and local package dry-run review are in place.
 
-- **Date:** 2026-01-13
-- **Responsible agent:** Planner (automated)
-- **Highlights:** Reviewed README, docs/Design.md, and docs/API.md; confirmed half-open interval semantics, AVL-style balanced augmented tree, and required edge-case coverage. Defined file layout for src/IntervalTree.Net and tests/IntervalTree.Net.Tests.
-- **Open questions:** None.
+## Release Status
 
-## Implementation
+- The NuGet package has not been published.
+- NuGet publication is not approved.
+- Public release, repository visibility changes, and career-material claims require separate approval.
 
-Document implementation progress here.  Record which features have been coded, any deviations from the design, and any technical challenges encountered.
+## Validation Baseline
 
-- **Date:** 2026-01-13
-- **Responsible agent:** Implementer (automated)
-- **Features added:** Implemented Interval and IntervalTree with AVL balancing, MaxEnd maintenance, insert/remove/query APIs, and xUnit tests covering duplicates, empty intervals, boundary points, overlaps, and removals.
-- **Issues encountered:** Fixed duplicate-removal handling when AVL rotations place equal intervals in left subtrees.
-
-## Review
-
-Capture code review activities.  Note what was reviewed, who reviewed it, feedback provided, and how the feedback was addressed.
-
-- **Date:** 2026-01-13
-- **Reviewer:** Reviewer (automated)
-- **Files reviewed:** src/IntervalTree.Net/Interval.cs, src/IntervalTree.Net/IntervalTree.cs, tests/IntervalTree.Net.Tests/IntervalTreeTests.cs
-- **Key feedback:** Verified interval ordering, MaxEnd updates, AVL rotations, and empty-interval overlap behavior; ensured tests cover edge cases and duplicates. Flagged duplicate-removal edge case after rotations.
-- **Resolution:** Updated removal and empty-interval exact-match search to scan both subtrees for equal intervals.
-
-## Documentation
-
-Track updates to documentation such as README, API reference, examples, or any tutorials.  Include who updated the docs and why.
-
-- **Date:**
-- **Responsible agent:**
-- **Docs updated:**
-- **Summary:**
-
-## Publication Readiness
-
-Assess whether the project is ready for public visibility or NuGet publication.  In the current repository state, NuGet publication is not approved or completed.  Verify the CHANGELOG, tests, package metadata and approval state before any future publication work.  Document any blockers.
-
-- **Date:**
-- **Responsible agent:**
-- **Version:**
-- **Checklist completed:**
-- **Blockers:**
-
----
-
-Use this template to maintain a clear historical record.  Keep entries concise and factual.
+Before any future release or publication decision, validate the solution with restore, release build, release tests, and package creation from a clean checkout.
