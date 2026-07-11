@@ -19,6 +19,10 @@ The `0.1.0-alpha.1` version is intentionally prerelease. It reflects first-candi
 
 SourceLink support is enabled with GitHub repository metadata so locally packed packages include source-control debugging metadata. The package also generates a `.snupkg` symbol package during `dotnet pack`. These settings are validation-only in the current repository state: no package or symbol package is published, and no publication approval is implied.
 
+## Final Release-Candidate Review
+
+Final local release-candidate validation and artifact inspection for `0.1.0-alpha.1` are recorded in [ReleaseCandidateReview.md](ReleaseCandidateReview.md). A guarded manual publication runbook is recorded in [PublicationRunbook.md](PublicationRunbook.md). These documents do not approve publication.
+
 ## Local Consumer Smoke Test
 
 Run the external-consumer smoke test from the repository root:
@@ -41,6 +45,7 @@ The endpoint returned HTTP 404. For this flat-container endpoint, that indicates
 
 ## Remaining Gates
 
-- PR 3: add a publication runbook only after publication is separately approved.
+- Source-of-truth review of the PR 3 release-candidate evidence and proposed recommendation.
+- Later separate source-of-truth approval before any publication action.
 - Immediately before any separately approved publish action, recheck exact package ID availability.
 - Do not create NuGet API keys, GitHub secrets, tags, GitHub releases, publish workflows, or package uploads in this readiness PR.
