@@ -1,6 +1,6 @@
 # Release Candidate Review
 
-This review records final local release-candidate evidence for the current prerelease package candidate. It does not approve or perform NuGet publication.
+This review records historical final local release-candidate evidence for the `0.1.0-alpha.1` prerelease package candidate before publication. It did not approve or perform NuGet publication by itself; publication was later completed through the approved Trusted Publishing workflow.
 
 ## Candidate
 
@@ -119,9 +119,11 @@ Local consumer smoke-test status: passed.
 - The library is not thread-safe.
 - The repository does not make performance benchmark claims.
 - The candidate does not claim a stable `1.0.0` API.
-- The package is not published to NuGet.
-- Publication is not approved by this review.
+- This review did not create a GitHub release or git tag.
+- This review did not approve additional NuGet versions, broad release automation, or API-key secret publication paths.
 
-## Proposed Recommendation
+## Publication Follow-Up
 
-Proposed recommendation for source-of-truth review: publish `0.1.0-alpha.1` manually only if source-of-truth separately approves publication after this PR is reviewed, and only after an immediate final exact package ID availability recheck, clean rebuild from the repository default branch, package artifact inspection, and guarded manual publication.
+After this review, source-of-truth approved a narrow GitHub Actions Trusted Publishing path using OIDC, and `IntervalTree.Net` `0.1.0-alpha.1` was published to NuGet. Post-publication verification confirmed NuGet flat-container/package availability and external `net8.0` consumer install validation.
+
+This follow-up does not change the limits above: no stable version, GitHub release, git tag, additional NuGet version, production-proven claim, thread-safe claim, benchmarked high-performance claim, broad adoption/download claim, or enterprise/commercial-use claim is implied.
