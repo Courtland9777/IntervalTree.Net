@@ -1,15 +1,29 @@
 # Publication Runbook
 
-This runbook documents the approved narrow NuGet Trusted Publishing path for `IntervalTree.Net` `0.1.0-alpha.1`. It does not publish a package, publish symbols, create a GitHub release, create a tag, create secrets, create a NuGet API key, or approve broader release automation.
+This runbook records the narrow NuGet Trusted Publishing path used to publish `IntervalTree.Net` `0.1.0-alpha.1`. It does not approve another package version, publish symbols again, create a GitHub release, create a tag, create secrets, create a NuGet API key, or approve broader release automation.
 
-Publication is approved only through `.github/workflows/nuget-publish.yml`, run manually with `workflow_dispatch`, after the matching NuGet.org Trusted Publishing policy is configured. Do not create or use a NuGet API key for this publication unless Trusted Publishing is unavailable or blocked and source-of-truth is updated again.
+The completed publication used `.github/workflows/nuget-publish.yml`, run manually with `workflow_dispatch`, after the matching NuGet.org Trusted Publishing policy was configured. Do not create or use a NuGet API key for future publication work unless Trusted Publishing is unavailable or blocked and source-of-truth is updated again.
+
+## Current Publication Status
+
+- Published package: `IntervalTree.Net`
+- Published version: `0.1.0-alpha.1`
+- Publication mechanism: GitHub Actions Trusted Publishing with OIDC
+- Workflow: `.github/workflows/nuget-publish.yml`
+- Environment: `nuget-release`
+- GitHub release: none
+- Git tag: none
+- Stored NuGet API key: none
+- GitHub secret containing a NuGet API key: none
+- Additional NuGet versions approved: none
 
 ## Preconditions
+
+These preconditions governed the completed `0.1.0-alpha.1` publication and remain the minimum baseline for any separately approved future version:
 
 - Source-of-truth approval still matches the exact repository, package ID, version, workflow, and release boundaries.
 - The NuGet.org Trusted Publishing policy is configured before the workflow is run.
 - The workflow is run from the repository default branch.
-- The exact package ID availability check is repeated immediately before publishing.
 - The `.nupkg` and `.snupkg` artifacts are inspected before publishing.
 - No NuGet API key is created.
 - No GitHub secret contains a NuGet API key.
@@ -17,7 +31,7 @@ Publication is approved only through `.github/workflows/nuget-publish.yml`, run 
 
 ## NuGet.org Trusted Publishing Policy
 
-Configure the NuGet.org policy before running the workflow:
+The completed publication used this NuGet.org policy shape:
 
 - Repository owner: `Courtland9777`
 - Repository: `IntervalTree.Net`
@@ -28,9 +42,9 @@ NuGet's Trusted Publishing documentation says the workflow file value should be 
 
 The policy owner must own or be allowed to publish `IntervalTree.Net`. The workflow requires a manual `nuget_user` input containing the nuget.org username/profile name, not an email address. This input is not an API key.
 
-## Release-Candidate Rebuild
+## Release-Candidate Rebuild Baseline
 
-The workflow performs the release-candidate rebuild from the repository default branch:
+The workflow performs a release-candidate rebuild from the repository default branch:
 
 ```shell
 dotnet restore IntervalTree.Net.sln
@@ -41,27 +55,27 @@ bash scripts/smoke-test-local-package.sh
 bash scripts/inspect-package-artifacts.sh artifacts/package-publish
 ```
 
-If any command fails, stop. Do not publish.
+If any command fails in a future approved publication, stop. Do not publish.
 
-## Immediate Package ID Recheck
+## Package ID Recheck History
 
-Immediately before publishing, the workflow checks:
+Before `0.1.0-alpha.1` was published, the workflow checked:
 
 ```shell
 curl -sS -o /tmp/intervaltree-net-index.json -w "%{http_code}" https://api.nuget.org/v3-flatcontainer/intervaltree.net/index.json
 ```
 
-Interpretation:
+Historical interpretation for the first publication:
 
 - HTTP 404 can indicate no exact package ID exists at that flat-container endpoint at the time of the check.
 - HTTP 200 means the exact package ID already exists and blocks publishing with `PackageId` `IntervalTree.Net`.
 - Any other HTTP status, network failure, or tool failure is inconclusive. Stop and do not guess.
 
-This check is not a reservation.
+This check was not a reservation. Now that `0.1.0-alpha.1` is published, the flat-container index is expected to return HTTP 200 for `intervaltree.net`.
 
 ## Artifact Inspection
 
-Before publishing, inspect the generated artifacts with:
+Before any separately approved future publication, inspect the generated artifacts with:
 
 ```shell
 bash scripts/inspect-package-artifacts.sh artifacts/package-publish
@@ -82,7 +96,7 @@ If the artifacts do not match expectations, stop. Do not publish.
 
 ## Trusted Publishing Workflow
 
-Run `.github/workflows/nuget-publish.yml` manually from GitHub Actions. The workflow:
+For the completed `0.1.0-alpha.1` publication, `.github/workflows/nuget-publish.yml` was run manually from GitHub Actions. The workflow:
 
 - Requires `contents: read` and `id-token: write`.
 - Uses the `nuget-release` GitHub environment.
@@ -93,18 +107,18 @@ Run `.github/workflows/nuget-publish.yml` manually from GitHub Actions. The work
 - Uses `NuGet/login@v1` with GitHub OIDC to request a short-lived temporary key from NuGet.org.
 - Uses `dotnet nuget push` against `https://api.nuget.org/v3/index.json` without `--skip-duplicate` and without disabling symbols.
 
-Do not run the workflow until the NuGet.org Trusted Publishing policy is configured. Do not add API-key secrets as a fallback inside this workflow.
+Do not rerun the workflow for another version until source-of-truth separately approves that version and the NuGet.org Trusted Publishing policy remains correctly configured. Do not add API-key secrets as a fallback inside this workflow.
 
-## Post-Publish Verification
+## Completed Post-Publish Verification
 
-After any publication attempt:
+Post-publication verification for `0.1.0-alpha.1` confirmed:
 
-1. Verify the package page appears on NuGet.org for `IntervalTree.Net` if publication succeeded.
-2. Verify version `0.1.0-alpha.1` appears with the expected metadata, README, license, repository link, and target framework.
-3. Verify symbol package acceptance/status through NuGet.org.
-4. Create a new temporary external `net8.0` consumer project and install from NuGet.org, not from a local package source.
-5. Run the same basic consumer behavior covered by `scripts/smoke-test-local-package.sh`.
-6. Record the publication attempt and verification result in source-of-truth before making any public or career-material claim.
+- The NuGet flat-container index for `intervaltree.net` returned HTTP 200 and listed `0.1.0-alpha.1`.
+- The exact package download endpoint returned HTTP 200.
+- The Trusted Publishing workflow completed the package and symbol publication steps successfully.
+- A new temporary external `net8.0` consumer project installed `IntervalTree.Net` `0.1.0-alpha.1` from NuGet.org.
+- External consumer verification passed for construction, interval adds, point query, and overlap query behavior.
+- Source-of-truth recorded the publication result and verification boundaries.
 
 ## Recovery Expectations
 

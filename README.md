@@ -1,8 +1,12 @@
 # IntervalTree.Net
 
+[![CI](https://github.com/Courtland9777/IntervalTree.Net/actions/workflows/ci.yml/badge.svg)](https://github.com/Courtland9777/IntervalTree.Net/actions/workflows/ci.yml)
+[![NuGet Version](https://img.shields.io/nuget/vpre/IntervalTree.Net.svg)](https://www.nuget.org/packages/IntervalTree.Net/0.1.0-alpha.1)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 ## Overview
 
-**IntervalTree.Net** is a small, focused library for .NET 8 that implements an interval tree data structure.  It is designed for back‑end services that need to efficiently answer questions such as “which items overlap this range?” or “what is active right now?”  The library exposes a minimal, predictable API, has no framework dependencies and is geared toward efficient range queries and clarity.  Typical use cases include scheduling conflict detection, evaluating active feature flags or promotions, and applying rules over numeric or temporal ranges.
+**IntervalTree.Net** is a small prerelease .NET 8 interval tree library for storing half-open intervals and querying by point or overlap. It exposes a focused API, has no runtime package dependencies, includes xUnit coverage with edge-case and deterministic randomized checks, and is published on NuGet as `0.1.0-alpha.1` with SourceLink, symbols, package inspection, CI validation, and Trusted Publishing via GitHub Actions OIDC.
 
 ## Why Interval Trees Matter in Back‑End Systems
 
@@ -10,7 +14,13 @@ Naïve range queries require scanning every interval, which is \(O(n)\) time per
 
 ## Installation
 
-IntervalTree.Net is public on GitHub but is not currently published to NuGet.  The current package version is a local prerelease candidate, `0.1.0-alpha.1`; no NuGet publication has occurred and no stable release is implied.
+Install the current prerelease from NuGet.org:
+
+```shell
+dotnet add package IntervalTree.Net --version 0.1.0-alpha.1
+```
+
+This is a prerelease package. It does not imply a stable `1.0.0` API, production readiness, broad adoption, benchmarked high-performance behavior, or thread safety.
 
 For local development, restore and build the solution:
 
@@ -22,16 +32,14 @@ dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release
 bash scripts/smoke-test-local-package.sh
 ```
 
-The library targets **net8.0** and uses modern C# features.  The library package includes README and XML documentation metadata, SourceLink metadata for GitHub, and local `.snupkg` symbol package generation.  NuGet publishing is not approved or completed in the current repository state.
+The library targets **net8.0** and uses modern C# features. The package includes README and XML documentation metadata, SourceLink metadata for GitHub, and a `.snupkg` symbol package.
 
-To inspect or consume the package locally, pack it to a local folder and add that folder as a package source in a separate test project:
+To inspect or consume a locally packed artifact, pack it to a local folder and add that folder as a package source in a separate test project:
 
 ```shell
 dotnet pack src/IntervalTree.Net/IntervalTree.Net.csproj --configuration Release --no-build --output artifacts/package-local
 dotnet add <consumer-project>.csproj package IntervalTree.Net --version 0.1.0-alpha.1 --source <repo-root>/artifacts/package-local
 ```
-
-After any future approved publication, consumers would be able to install from NuGet.org with `dotnet add package IntervalTree.Net --version 0.1.0-alpha.1` or a later published version.  That command is not a current live NuGet.org install path.
 
 ## Quick Start
 
@@ -92,13 +100,15 @@ This library is **not thread‑safe**.  Concurrent modifications or queries from
 - **docs/API.md** – Full reference documentation for all public types and methods.
 - **docs/Examples.md** – End‑to‑end examples illustrating typical use cases.
 - **docs/Status.md** – Status tracking for planning, implementation and readiness.
-- **docs/NuGetReadiness.md** – Current NuGet-readiness status and remaining release gates.
-- **docs/ReleaseCandidateReview.md** – Final local release-candidate validation and package inspection evidence.
-- **docs/PublicationRunbook.md** – Guarded manual publication runbook for a later separately approved publish action.
+- **docs/NuGetReadiness.md** – Current prerelease publication status and remaining release boundaries.
+- **docs/ReleaseCandidateReview.md** – Historical local release-candidate validation and package inspection evidence.
+- **docs/PublicationRunbook.md** – Trusted Publishing workflow record and future publication boundaries.
 - **CONTRIBUTING.md** – Contribution guidelines and local development instructions.
 
 ## Current Repository Status
 
-This repository is public on GitHub and remains in local package-candidate development.  It is not currently published on NuGet, and NuGet publication is not approved or completed.
+This repository is public on GitHub. `IntervalTree.Net` `0.1.0-alpha.1` is published on NuGet as a prerelease package through GitHub Actions Trusted Publishing with OIDC, and post-publication verification confirmed NuGet flat-container/package availability plus external `net8.0` consumer install validation.
+
+No GitHub release or git tag exists for this package, no additional NuGet version is approved, and no stable or production-ready claim is implied. Future package versions, releases, tags, API-key paths, or broader release automation require separate approval.
 
 The repository default branch is `master`.  Use pull requests for reviewable changes and keep documentation, examples and tests aligned with the implementation.

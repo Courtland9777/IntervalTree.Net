@@ -16,7 +16,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Copyright>Copyright (c) 2026 Courtland Hacker</Copyright>
-    <PackageReleaseNotes>0.1.0-alpha.1 prerelease candidate metadata only. Not published to NuGet; no stable release is implied.</PackageReleaseNotes>
+    <PackageReleaseNotes>0.1.0-alpha.1 prerelease package. Published via GitHub Actions Trusted Publishing with OIDC; no stable release is implied.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>

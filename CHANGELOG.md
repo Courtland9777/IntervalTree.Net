@@ -4,11 +4,11 @@ All notable changes to **IntervalTree.Net** will be documented in this file.  Th
 
 ## [Unreleased]
 
-This work remains unreleased and limited to local development, package dry-run review, and prerelease-candidate preparation. No NuGet publication has occurred, and no stable release is implied.
+No unreleased changes are currently documented.
 
-## [0.1.0-alpha.1] - Unreleased candidate
+## [0.1.0-alpha.1] - 2026-07-11
 
-`0.1.0-alpha.1` is a prerelease candidate version for package metadata and local package inspection only. It has not been published to NuGet.
+`0.1.0-alpha.1` is a prerelease NuGet package published through GitHub Actions Trusted Publishing with OIDC. No stable release is implied.
 
 ### Added
 
